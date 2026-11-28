@@ -144,7 +144,7 @@ class Board(tk.Canvas):
         return pos not in self.position_to_piece
 
 
-    def pos_occupied_by(self, pos: Position) -> Piece:
+    def pos_occupied_by(self, pos: Position) -> Piece | None:
         """
         Retrieves the chess piece situated at the given position on the board.
 
@@ -169,6 +169,9 @@ class Board(tk.Canvas):
         :return: None
         """
         piece = self.pos_occupied_by(pos)
+        
+        if not piece:
+            raise ValueError
 
         # delete piece visually
         self.delete(piece.item_id_on_board)

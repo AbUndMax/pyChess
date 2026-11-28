@@ -89,7 +89,7 @@ class BoardController:
             was dropped.
         :return: None
         """
-        if not self.drag_item_id:
+        if not self.drag_item_id or not self.piece:
             return
 
         # calculate the idx of the square the piece was dropped on
