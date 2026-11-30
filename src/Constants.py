@@ -1,3 +1,4 @@
+from enum import Enum
 
 FILE_SIZE: int = 8
 """Board size in squares, x (= horizontal = files) direction"""
@@ -27,3 +28,18 @@ IMG_PATHS = {
     "wQ": "resources/pixl_pieces/wQ.png",
     "wR": "resources/pixl_pieces/wR.png"
 }
+
+class Direction(Enum):
+    
+    LEFT = (-1, 0)
+    RIGHT = (1, 0)
+    UP = (0, 1)
+    DOWN = (0, -1)
+    LEFT_UP = (-1, 1)
+    LEFT_DOWN = (-1, -1)
+    RIGHT_UP = (1, 1)
+    RIGHT_DOWN = (1, -1)
+    
+    def __init__(self, dx, dy):
+        self.dx = dx
+        self.dy = dy

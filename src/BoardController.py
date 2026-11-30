@@ -95,7 +95,7 @@ class BoardController:
         # calculate the idx of the square the piece was dropped on
         square_pos = calculate_position(event.x, event.y)
 
-        if self.piece.can_move(square_pos):
+        if self.piece.can_move_to(square_pos):
             # calculate the canvas coords of the center of the square
             square_center_x, square_center_y = square_pos.calculate_board_coords()
             # move the piece visually to the new position

@@ -1,21 +1,9 @@
 from abc import ABC, abstractmethod
 from typing import Iterable
 
-from Constants import RANK_SIZE, FILE_SIZE, IMG_PATHS
+from Constants import RANK_SIZE, FILE_SIZE, IMG_PATHS, Direction
 from chess.Position import Position
 import tkinter as tk
-
-
-DIRECTIONS = {
-    "l": (-1, 0),
-    "r": (1, 0),
-    "u": (0, 1),
-    "d": (0, -1),
-    "lu": (-1, 1),
-    "ld": (-1, -1),
-    "ru": (1, 1),
-    "rd": (1, -1)
-}
 
 
 class Piece(ABC):
@@ -58,7 +46,7 @@ class Piece(ABC):
 
         return 1
 
-    def can_move(self, new_pos: Position) -> bool:
+    def can_move_to(self, new_pos: Position) -> bool:
         """
         checks if a given position is a valid move for this piece
         :param new_pos: the position to check
@@ -73,7 +61,7 @@ class Piece(ABC):
         ...
 
 
-    def _calculate_ray_moves(self, directions) -> Iterable[Position]:
+    def _calculate_ray_moves(self, directions: list[Direction]) -> Iterable[Position]:
         """
         Calculates possible ray moves based on the provided directions. A ray move represents a
         continuous movement in a given direction until an obstruction or limit is encountered.
@@ -86,9 +74,10 @@ class Piece(ABC):
         :return: Iterable of `Position` objects corresponding to valid ray moves in the specified
                  directions.
         """
-        for dx, dy in directions:
+        for direction in directions:
             for step in range(1, max(FILE_SIZE, RANK_SIZE)):
-                new_pos = Position(self.pos.file_idx + dx * step, self.pos.rank_idx + dy * step)
+                new_pos = Position(self.pos.file_idx + direction.dx * step, 
+                                   self.pos.rank_idx + direction.dy * step)
 
                 possible_code = self.new_pos_possible(new_pos)
                 match possible_code:
@@ -136,14 +125,15 @@ class Piece(ABC):
 class King(Piece):
 
     def __init__(self, pos: Position, color: str, board):
-        self.directions = [DIRECTIONS[d] for d in ["l", "r", "u", "d", "lu", "ru", "ld", "rd"]]
+        self.directions = [Direction.LEFT, Direction.RIGHT, Direction.UP, Direction.DOWN, 
+                           Direction.LEFT_UP, Direction.LEFT_DOWN, Direction.RIGHT_UP, Direction.RIGHT_DOWN]
         img_path = IMG_PATHS[color + "K"]
         super().__init__(pos, color, board, img_path)
 
     def _calculate_moves(self) -> Iterable[Position]:
         step = 1
-        for dx, dy in self.directions:
-            new_pos = Position(self.pos.file_idx + dx * step, self.pos.rank_idx + dy * step)
+        for direction in self.directions:
+            new_pos = Position(self.pos.file_idx + direction.dx * step, self.pos.rank_idx + direction.dy * step)
 
             if self.new_pos_possible(new_pos):
                 yield new_pos
@@ -152,7 +142,8 @@ class King(Piece):
 class Queen(Piece):
 
     def __init__(self, pos: Position, color: str, board):
-        self.directions = [DIRECTIONS[d] for d in ["l", "r", "u", "d", "lu", "ru", "ld", "rd"]]
+        self.directions = [Direction.LEFT, Direction.RIGHT, Direction.UP, Direction.DOWN, 
+                           Direction.LEFT_UP, Direction.LEFT_DOWN, Direction.RIGHT_UP, Direction.RIGHT_DOWN]
         img_path = IMG_PATHS[color + "Q"]
         super().__init__(pos, color, board, img_path)
 
@@ -163,7 +154,7 @@ class Queen(Piece):
 class Bishop(Piece):
 
     def __init__(self, pos: Position, color: str, board):
-        self.directions = [DIRECTIONS[d] for d in ["lu", "ru", "ld", "rd"]]
+        self.directions = [Direction.LEFT_UP, Direction.RIGHT_UP, Direction.LEFT_DOWN, Direction.RIGHT_DOWN]
         img_path = IMG_PATHS[color + "B"]
         super().__init__(pos, color, board, img_path)
 
@@ -175,15 +166,16 @@ class Bishop(Piece):
 class Knight(Piece):
 
     def __init__(self, pos: Position, color: str, board):
-        self.directions = [DIRECTIONS[d] for d in ["l", "r", "u", "d"]]
+        self.directions = [Direction.LEFT, Direction.RIGHT, Direction.UP, Direction.DOWN]
         img_path = IMG_PATHS[color + "N"]
         super().__init__(pos, color, board, img_path)
 
     def _calculate_moves(self) -> Iterable[Position]:
         step = 2
-        for dx, dy in self.directions:
+        for direction in self.directions:
             for i in (1, -1):
-                new_pos = Position(self.pos.file_idx + dx * step + i * dy, self.pos.rank_idx + dy * step + i * dx)
+                new_pos = Position(self.pos.file_idx + direction.dx * step + i * direction.dy, 
+                                   self.pos.rank_idx + direction.dy * step + i * direction.dx)
                 if self.new_pos_possible(new_pos):
                     yield new_pos
 
@@ -192,7 +184,7 @@ class Knight(Piece):
 class Rook(Piece):
 
     def __init__(self, pos: Position, color: str, board):
-        self.directions = [DIRECTIONS[d] for d in ["l", "r", "u", "d"]]
+        self.directions = [Direction.LEFT, Direction.RIGHT, Direction.UP, Direction.DOWN]
         img_path = IMG_PATHS[color + "R"]
         super().__init__(pos, color, board, img_path)
 
@@ -204,22 +196,22 @@ class Rook(Piece):
 class Pawn(Piece):
 
     def __init__(self, pos: Position, color: str, board):
-        self.directions = [DIRECTIONS["u"]] if color == "w" else [DIRECTIONS["d"]]
-        self.capture_directions = [DIRECTIONS["lu"], DIRECTIONS["ru"]] if color == "w" \
-                                    else [DIRECTIONS["ld"], DIRECTIONS["rd"]]
+        self.directions = [Direction.UP if color == "w" else Direction.DOWN]
+        self.capture_directions = [Direction.LEFT_UP, Direction.RIGHT_UP] if color == "w" \
+                                    else [Direction.LEFT_DOWN, Direction.RIGHT_DOWN]
         img_path = IMG_PATHS[color + "P"]
         super().__init__(pos, color, board, img_path)
 
     def _calculate_moves(self) -> Iterable[Position]:
         steps = [1, 2] if self.in_start_pos else [1]
-        for dx, dy in self.directions:
+        for direction in self.directions:
             for step in steps:
-                new_pos = Position(self.pos.file_idx + dx * step, self.pos.rank_idx + dy * step)
+                new_pos = Position(self.pos.file_idx + direction.dx * step, self.pos.rank_idx + direction.dy * step)
 
                 if self.new_pos_possible(new_pos) == 1:
                     yield new_pos
 
-        for dx, dy in self.capture_directions:
-            new_pos = Position(self.pos.file_idx + dx, self.pos.rank_idx + dy)
+        for direction in self.capture_directions:
+            new_pos = Position(self.pos.file_idx + direction.dx, self.pos.rank_idx + direction.dy)
             if self.can_capture(new_pos):
                 yield new_pos
