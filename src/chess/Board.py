@@ -1,7 +1,7 @@
 from chess.Pieces import *
 from chess.Position import Position
 import tkinter as tk
-from Constants import FILE_SIZE, RANK_SIZE, SQUARE_PX, BOARD_FILE_PX, BOARD_RANK_PX
+from Constants import FILE_SIZE, RANK_SIZE, SQUARE_PX, BOARD_FILE_PX, BOARD_RANK_PX, Color
 from BoardController import BoardController
 from Dialog import GameOver
 
@@ -23,45 +23,45 @@ class Board(tk.Canvas):
         self.id_to_piece: dict[int, Piece] = {}
         # holds the board state, mapping positions to pieces
         self.position_to_piece: dict[Position, Piece] = {
-            Position(0, 0): Rook(Position(0, 0), "w", self),
-            Position(1, 0): Knight(Position(1, 0), "w", self),
-            Position(2, 0): Bishop(Position(2, 0), "w", self),
-            Position(3, 0): Queen(Position(3, 0), "w", self),
-            Position(4, 0): King(Position(4, 0), "w", self),
-            Position(5, 0): Bishop(Position(5, 0), "w", self),
-            Position(6, 0): Knight(Position(6, 0), "w", self),
-            Position(7, 0): Rook(Position(7, 0), "w", self),
-            Position(0, 1): Pawn(Position(0, 1), "w", self),
-            Position(1, 1): Pawn(Position(1, 1), "w", self),
-            Position(2, 1): Pawn(Position(2, 1), "w", self),
-            Position(3, 1): Pawn(Position(3, 1), "w", self),
-            Position(4, 1): Pawn(Position(4, 1), "w", self),
-            Position(5, 1): Pawn(Position(5, 1), "w", self),
-            Position(6, 1): Pawn(Position(6, 1), "w", self),
-            Position(7, 1): Pawn(Position(7, 1), "w", self),
+            Position(0, 0): Rook(Position(0, 0), Color.WHITE, self),
+            Position(1, 0): Knight(Position(1, 0), Color.WHITE, self),
+            Position(2, 0): Bishop(Position(2, 0), Color.WHITE, self),
+            Position(3, 0): Queen(Position(3, 0), Color.WHITE, self),
+            Position(4, 0): King(Position(4, 0), Color.WHITE, self),
+            Position(5, 0): Bishop(Position(5, 0), Color.WHITE, self),
+            Position(6, 0): Knight(Position(6, 0), Color.WHITE, self),
+            Position(7, 0): Rook(Position(7, 0), Color.WHITE, self),
+            Position(0, 1): Pawn(Position(0, 1), Color.WHITE, self),
+            Position(1, 1): Pawn(Position(1, 1), Color.WHITE, self),
+            Position(2, 1): Pawn(Position(2, 1), Color.WHITE, self),
+            Position(3, 1): Pawn(Position(3, 1), Color.WHITE, self),
+            Position(4, 1): Pawn(Position(4, 1), Color.WHITE, self),
+            Position(5, 1): Pawn(Position(5, 1), Color.WHITE, self),
+            Position(6, 1): Pawn(Position(6, 1), Color.WHITE, self),
+            Position(7, 1): Pawn(Position(7, 1), Color.WHITE, self),
 
-            Position(0, 7): Rook(Position(0, 7), "b", self),
-            Position(1, 7): Knight(Position(1, 7), "b", self),
-            Position(2, 7): Bishop(Position(2, 7), "b", self),
-            Position(3, 7): Queen(Position(3, 7), "b", self),
-            Position(4, 7): King(Position(4, 7), "b", self),
-            Position(5, 7): Bishop(Position(5, 7), "b", self),
-            Position(6, 7): Knight(Position(6, 7), "b", self),
-            Position(7, 7): Rook(Position(7, 7), "b", self),
-            Position(0, 6): Pawn(Position(0, 6), "b", self),
-            Position(1, 6): Pawn(Position(1, 6), "b", self),
-            Position(2, 6): Pawn(Position(2, 6), "b", self),
-            Position(3, 6): Pawn(Position(3, 6), "b", self),
-            Position(4, 6): Pawn(Position(4, 6), "b", self),
-            Position(5, 6): Pawn(Position(5, 6), "b", self),
-            Position(6, 6): Pawn(Position(6, 6), "b", self),
-            Position(7, 6): Pawn(Position(7, 6), "b", self)
+            Position(0, 7): Rook(Position(0, 7), Color.BLACK, self),
+            Position(1, 7): Knight(Position(1, 7), Color.BLACK, self),
+            Position(2, 7): Bishop(Position(2, 7), Color.BLACK, self),
+            Position(3, 7): Queen(Position(3, 7), Color.BLACK, self),
+            Position(4, 7): King(Position(4, 7), Color.BLACK, self),
+            Position(5, 7): Bishop(Position(5, 7), Color.BLACK, self),
+            Position(6, 7): Knight(Position(6, 7), Color.BLACK, self),
+            Position(7, 7): Rook(Position(7, 7), Color.BLACK, self),
+            Position(0, 6): Pawn(Position(0, 6), Color.BLACK, self),
+            Position(1, 6): Pawn(Position(1, 6), Color.BLACK, self),
+            Position(2, 6): Pawn(Position(2, 6), Color.BLACK, self),
+            Position(3, 6): Pawn(Position(3, 6), Color.BLACK, self),
+            Position(4, 6): Pawn(Position(4, 6), Color.BLACK, self),
+            Position(5, 6): Pawn(Position(5, 6), Color.BLACK, self),
+            Position(6, 6): Pawn(Position(6, 6), Color.BLACK, self),
+            Position(7, 6): Pawn(Position(7, 6), Color.BLACK, self)
         }
 
         # Lists for storing captured pieces
         self.black_captured_pieces = []
         self.white_captured_pieces = []
-        self.current_turn = "w"
+        self.current_turn : Color = Color.WHITE
 
         self.controller = BoardController(self)
 

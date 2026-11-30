@@ -1,10 +1,11 @@
 import tkinter as tk
+from Constants import Color
 
 
 class GameOver(tk.Toplevel):
 
 
-    def __init__(self, parent, winner_color: str, restart_callback):
+    def __init__(self, parent, winner_color: Color, restart_callback):
         super().__init__(parent)
         self.parent = parent
         self.restart_callback = restart_callback
@@ -31,7 +32,7 @@ class GameOver(tk.Toplevel):
 
         self.geometry(f"{dialog_w}x{dialog_h}+{x}+{y}")
 
-        winner_text = "White wins!" if winner_color == "w" else "Black wins!"
+        winner_text = "White wins!" if winner_color == Color.WHITE else "Black wins!"
 
         tk.Label(self, text=winner_text, font=("Arial", 16)).pack(pady=20)
         tk.Button(self, text="OK", command=self.on_restart).pack()

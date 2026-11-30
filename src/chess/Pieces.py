@@ -1,21 +1,19 @@
 from abc import ABC, abstractmethod
 from typing import Iterable
 
-from Constants import RANK_SIZE, FILE_SIZE, IMG_PATHS, Direction
+from Constants import RANK_SIZE, FILE_SIZE, IMG_PATHS, Direction, Color
 from chess.Position import Position
 import tkinter as tk
 
 
 class Piece(ABC):
 
-    def __init__(self, pos: Position, color: str, board, img_path):
-        if color not in ["b", "w"]:
-            raise ValueError('Invalid color')
+    def __init__(self, pos: Position, color: Color, board, img_path):
 
         self.board = board
         self.pos: Position = pos
         self.in_start_pos = True
-        self.color: str = color
+        self.color: Color = color
         self.img = tk.PhotoImage(file=img_path)
         self.item_id_on_board: int = board.draw_piece(self)
 
@@ -124,10 +122,10 @@ class Piece(ABC):
 
 class King(Piece):
 
-    def __init__(self, pos: Position, color: str, board):
+    def __init__(self, pos: Position, color: Color, board):
         self.directions = [Direction.LEFT, Direction.RIGHT, Direction.UP, Direction.DOWN, 
                            Direction.LEFT_UP, Direction.LEFT_DOWN, Direction.RIGHT_UP, Direction.RIGHT_DOWN]
-        img_path = IMG_PATHS[color + "K"]
+        img_path = IMG_PATHS[color.value + "K"]
         super().__init__(pos, color, board, img_path)
 
     def _calculate_moves(self) -> Iterable[Position]:
@@ -141,10 +139,10 @@ class King(Piece):
 
 class Queen(Piece):
 
-    def __init__(self, pos: Position, color: str, board):
+    def __init__(self, pos: Position, color: Color, board):
         self.directions = [Direction.LEFT, Direction.RIGHT, Direction.UP, Direction.DOWN, 
                            Direction.LEFT_UP, Direction.LEFT_DOWN, Direction.RIGHT_UP, Direction.RIGHT_DOWN]
-        img_path = IMG_PATHS[color + "Q"]
+        img_path = IMG_PATHS[color.value + "Q"]
         super().__init__(pos, color, board, img_path)
 
     def _calculate_moves(self) -> Iterable[Position]:
@@ -153,9 +151,9 @@ class Queen(Piece):
 
 class Bishop(Piece):
 
-    def __init__(self, pos: Position, color: str, board):
+    def __init__(self, pos: Position, color: Color, board):
         self.directions = [Direction.LEFT_UP, Direction.RIGHT_UP, Direction.LEFT_DOWN, Direction.RIGHT_DOWN]
-        img_path = IMG_PATHS[color + "B"]
+        img_path = IMG_PATHS[color.value + "B"]
         super().__init__(pos, color, board, img_path)
 
     def _calculate_moves(self) -> Iterable[Position]:
@@ -165,9 +163,9 @@ class Bishop(Piece):
 
 class Knight(Piece):
 
-    def __init__(self, pos: Position, color: str, board):
+    def __init__(self, pos: Position, color: Color, board):
         self.directions = [Direction.LEFT, Direction.RIGHT, Direction.UP, Direction.DOWN]
-        img_path = IMG_PATHS[color + "N"]
+        img_path = IMG_PATHS[color.value + "N"]
         super().__init__(pos, color, board, img_path)
 
     def _calculate_moves(self) -> Iterable[Position]:
@@ -183,9 +181,9 @@ class Knight(Piece):
 
 class Rook(Piece):
 
-    def __init__(self, pos: Position, color: str, board):
+    def __init__(self, pos: Position, color: Color, board):
         self.directions = [Direction.LEFT, Direction.RIGHT, Direction.UP, Direction.DOWN]
-        img_path = IMG_PATHS[color + "R"]
+        img_path = IMG_PATHS[color.value + "R"]
         super().__init__(pos, color, board, img_path)
 
     def _calculate_moves(self) -> Iterable[Position]:
@@ -195,11 +193,11 @@ class Rook(Piece):
 
 class Pawn(Piece):
 
-    def __init__(self, pos: Position, color: str, board):
-        self.directions = [Direction.UP if color == "w" else Direction.DOWN]
-        self.capture_directions = [Direction.LEFT_UP, Direction.RIGHT_UP] if color == "w" \
+    def __init__(self, pos: Position, color: Color, board):
+        self.directions = [Direction.UP if color == Color.WHITE else Direction.DOWN]
+        self.capture_directions = [Direction.LEFT_UP, Direction.RIGHT_UP] if color == Color.WHITE \
                                     else [Direction.LEFT_DOWN, Direction.RIGHT_DOWN]
-        img_path = IMG_PATHS[color + "P"]
+        img_path = IMG_PATHS[color.value + "P"]
         super().__init__(pos, color, board, img_path)
 
     def _calculate_moves(self) -> Iterable[Position]:

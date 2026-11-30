@@ -1,4 +1,5 @@
 from chess.Position import calculate_position
+from Constants import Color
 
 
 class BoardController:
@@ -104,7 +105,7 @@ class BoardController:
             self.piece.move_to(square_pos)
 
             # update turn
-            self.board.current_turn = "b" if self.board.current_turn == "w" else "w"
+            self.board.current_turn = Color.BLACK if self.board.current_turn == Color.WHITE else Color.WHITE
 
         else:
             # snap back to original position

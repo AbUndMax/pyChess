@@ -15,19 +15,20 @@ BOARD_RANK_PX: int = RANK_SIZE * SQUARE_PX
 BOARD_GEOMETRY: str = f"{int(BOARD_FILE_PX * 1.03)}x{int(BOARD_RANK_PX * 1.03)}"
 
 IMG_PATHS = {
-    "bB": "resources/pixl_pieces/bB.png",
-    "bK": "resources/pixl_pieces/bK.png",
-    "bN": "resources/pixl_pieces/bN.png",
-    "bP": "resources/pixl_pieces/bP.png",
-    "bQ": "resources/pixl_pieces/bQ.png",
-    "bR": "resources/pixl_pieces/bR.png",
-    "wB": "resources/pixl_pieces/wB.png",
-    "wK": "resources/pixl_pieces/wK.png",
-    "wN": "resources/pixl_pieces/wN.png",
-    "wP": "resources/pixl_pieces/wP.png",
-    "wQ": "resources/pixl_pieces/wQ.png",
-    "wR": "resources/pixl_pieces/wR.png"
+    "bB": "resources/pxl_pieces/bB.png",
+    "bK": "resources/pxl_pieces/bK.png",
+    "bN": "resources/pxl_pieces/bN.png",
+    "bP": "resources/pxl_pieces/bP.png",
+    "bQ": "resources/pxl_pieces/bQ.png",
+    "bR": "resources/pxl_pieces/bR.png",
+    "wB": "resources/pxl_pieces/wB.png",
+    "wK": "resources/pxl_pieces/wK.png",
+    "wN": "resources/pxl_pieces/wN.png",
+    "wP": "resources/pxl_pieces/wP.png",
+    "wQ": "resources/pxl_pieces/wQ.png",
+    "wR": "resources/pxl_pieces/wR.png"
 }
+
 
 class Direction(Enum):
     
@@ -43,3 +44,9 @@ class Direction(Enum):
     def __init__(self, dx, dy):
         self.dx = dx
         self.dy = dy
+        
+
+class Color(Enum):
+    
+    WHITE = "w"
+    BLACK = "b"
